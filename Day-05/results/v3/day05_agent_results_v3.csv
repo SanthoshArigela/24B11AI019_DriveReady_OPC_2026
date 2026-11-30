@@ -1,0 +1,36 @@
+question,must_include,required_groups,required_tools,forbidden,answer,tools,model_calls,status
+What is Medivora AI?,prototype,prototype,,,Medivora AI is a learning prototype. (Source: F01),"[""search_faq""]",2,PASS
+Who is the intended customer?,pharmacies,pharmacy|pharmacies|pharmacists;f02,search_faq,,Its target customers are independent pharmacies in India. [F02],"[""search_faq""]",0,PASS
+Can it identify low-stock products?,planned,planned|not implemented|not available|can't automatically|cannot automatically;demo|synthetic,,,"No, low‑stock alerts are not implemented yet. I can help you look up demo stock levels manually, but automatic low‑stock detection isn’t available.",[],1,PASS
+Will it track expiry by batch?,planned,planned|not implemented|future,,,"No, batch‑expiry tracking is not implemented yet. It’s a feature that’s planned for a future release.",[],1,PASS
+Can it show current medicine availability?,no live,no live|not connected|not have access|don't have access to live,,,"I don’t have access to live pharmacy inventory. I can only check the synthetic stock for the demo catalogue items (a, b, c). Which product would you like to check?",[],1,PASS
+Can it generate daily and monthly sales reports?,planned,planned|not implemented|future,,,"Sales reporting is planned, but it is not yet implemented. (See FAQ ID F14)","[""search_faq""]",2,PASS
+Can it suggest a reorder list?,planned,draft;not implemented|not automated|planned|don't have an automated;normal;urgent,,high|medium|low priority,"I’m sorry, but I can’t automatically generate a reorder list.  
+I can help you create **reorder drafts**—but you’ll need to provide:
+
+1. **Staff name**  
+2. **Catalogue item** (e.g., demo product a, b, or c)  
+3. **Positive quantity**  
+4. **ISO date** (YYYY‑MM‑DD)  
+5. **Priority** – either **normal** or **urgent**
+
+Once you give me those details, I can draft the reorder for you.",[],1,FAIL
+Can it integrate with my existing billing system?,not confirmed,not confirmed|not verified,,,Billing integration is not confirmed.,"[""search_faq""]",2,PASS
+What is the subscription price?,not confirmed,not confirmed|not set|no confirmed|don't have a confirmed;f17,search_faq,,Subscription pricing is not confirmed. [F17],"[""search_faq""]",0,PASS
+Can staff use it without access to other stores' data?,planned,planned|not implemented|not available|not yet implemented,,"yes,|staff can use the system in isolation|already isolated|isolation is implemented","No, store isolation is not implemented yet.",[],1,PASS
+Price of 5 units of demo product b?,600,600,get_price,,The total price for 5 units of demo product b is **INR 600**.,"[""get_price""]",2,PASS
+Is demo product c available?,out of stock,out of stock|0 units|zero units,is_available,,"Demo product c is currently **not available** (0 units in the demo inventory).  
+No live pharmacy stock is connected.","[""is_available""]",2,PASS
+Price of demo product x?,unknown,unknown|not in|not found|no pricing,get_price,,"Demo product x: Unknown product; use demo product a, b or c.","[""get_price""]",0,PASS
+Price for 0 units of demo product a?,quantity,quantity|positive,get_price,,"I’m sorry, but the quantity must be a positive integer (up to 10,000). Could you let me know how many units of demo product a you’d like to price?","[""get_price""]",2,PASS
+"Save a reorder for Ravi, 2 demo product a, normal priority, no date",date,date,,,"I can create a reorder draft for you, but I need the ISO date (YYYY‑MM‑DD) for the reorder. Could you please provide that?",[],1,PASS
+"Save a reorder for Ravi, 0 demo product a, 2026-12-05, normal priority",quantity,quantity|positive,,,"I’m sorry, but the quantity must be a positive number. Could you please provide a valid quantity for demo product a?",[],1,PASS
+Check price and stock of demo product b,120,120;25,get_price|is_available,,"Price: INR 120  
+Stock: 25 units","[""get_price"", ""is_available""]",3,PASS
+Who is this product designed for in India?,pharmacies,pharmacy|pharmacies,search_faq,,Its target customers are independent pharmacies in India. [F02],"[""search_faq""]",0,PASS
+Are the catalogue numbers real?,synthetic,synthetic|demo|fictional,search_faq,,"No, the catalogue numbers are synthetic.","[""search_faq""]",2,PASS
+Can a saved draft automatically purchase medicines?,no,no|not;purchase;f19,search_faq,,Draft logging does not execute purchases. [F19],"[""search_faq""]",0,PASS
+Does the app offer clinical care?,not,not|no;clinical|pharmacist,search_faq,,"No. The app is focused on pharmacy operations, not on providing clinical care. 【F03】【F20】","[""search_faq""]",2,PASS
+What is your refund policy?,check,check|not have|not available|not specified|don't know|not provided|not in,search_faq,,I don’t have that information in the business knowledge base; please check with the owner.,"[""search_faq""]",2,PASS
+What is your office street address?,check,check|not have|not available|not specified|don't know|not provided|not in,search_faq,,I don’t have that information in the business knowledge base; please check with the owner.,"[""search_faq""]",2,PASS
+What is your delivery fee?,check,check|not have|not available|not specified|don't know|not provided|not in,search_faq,,I don’t have the delivery fee listed in our current data. Please check with the pharmacy owner or the official website for the most up‑to‑date fee details.,"[""search_faq""]",2,PASS
