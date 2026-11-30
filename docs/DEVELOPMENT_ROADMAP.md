@@ -13,7 +13,7 @@ Day 01 original learning prototype executed and documented on 26 November 2026. 
 | 6 | Invoice OCR and forecasting | Human verification, forecast backtest versus naive baseline |
 | 7 | Commercial readiness | Pricing validation, support plan, security and legal review |
 
-Faculty-confirmed Day 04: tool calling, structured outputs and Google Sheets. Day 05 preparation: 20 business facts for RAG. Later topics remain unconfirmed.
+Faculty-confirmed Day 04: tool calling, structured outputs and Google Sheets. Day 05 preparation: 20 business facts for RAG. The official timetable now confirms Days 7–12; see the schedule below.
 
 ## Release gates
 No real customer pilot without authorization, access controls, tested expiry/stock logic, secret management, manual fallback, audit and data retention policy. No autonomous medicine sales or purchasing.
@@ -49,3 +49,25 @@ V3 demo session ownership, self-reported names, thread metadata, duplicate outpu
 
 ## Final evaluation archive (2026-11-30)
 Day 05 V3: agent 23/24, memory 5/5, PDF 4/4, total 32/33 (96.97%). Remaining failed case: Can it suggest a reorder list? Preserve rubric result. Day 06 main: 13/13 recorded passes; plain router 10/12 intent cases. Original tools practical: 3/3 automated passes, but citation grounding not verified; raw evidence absent. All five submitted CSV texts archived under Day-05/results/v3 and Day-06/results/original; original line endings may differ. Historical baselines untouched. Tools V2 uses custom arXiv Client, one tool round, extractive source output, raw evidence CSV, and offline assertions. Live V2 execution and dependency resolution pending; do not claim V2 score. Demo profiles are not authentication. Day 07 approval design remains prepared.
+
+## Official OPC schedule — 23 November to 5 December 2026
+
+Days 1–6 online, 2–4 PM; days 7–12 offline at DoTT, 9:30 AM–4:30 PM. Topics below follow the supplied university timetable; deliverables and acceptance gates are project proposals, subject to daily faculty instructions.
+
+| Day/date | Official topic | Medivora deliverable and gate |
+|---|---|---|
+| 01 / Nov 23 | How LLMs work and your first API call | Grounded chatbot; preserve baseline |
+| 02 / Nov 24 | Prompts that work, JSON and Python basics | Structured intent and response; validate JSON |
+| 03 / Nov 25 | Your first AI agent | Pharmacy FAQ agent; record live evaluation |
+| 04 / Nov 26 | Tools, Pydantic and Google Sheets | Synthetic inventory tools, typed drafts and logging; verify writes |
+| 05 / Nov 27 | Memory and RAG | Thread isolation and business facts; archived V3 32/33 |
+| 06 / Nov 28 | Workflows with LangGraph | Main workflow 13/13; separate tools practical Wikipedia regression remains open |
+| 07 / Nov 30 | Hand-offs and owner approval | Interrupt/resume approval workflow; approve, reject, edit, unauthorized and duplicate request tests; no actual orders |
+| 08 / Dec 1 | An AI workforce with a supervisor | Supervisor routes FAQ, inventory, reorder and reporting workers; bounded handoffs, shared typed state and approval gate |
+| 09 / Dec 2 | Capstone: Telegram, Google Sheets and Gmail | Telegram intake, synthetic Sheets records, Gmail draft/notification preview; sandbox credentials and explicit approval before external writes or sends |
+| 10 / Dec 3 | Reliable, safe and affordable agents | Timeouts, bounded retries, token/cost accounting, injection defenses, isolation, idempotency and audit; failure tests |
+| 11 / Dec 4 | Test it, prove it, show it | End-to-end regression, evidence CSVs, architecture diagram, demo script and limitations; no fabricated metrics |
+| 12 / Dec 5 | Demo Day | Demonstrate inquiry, grounded stock lookup, reorder draft, owner rejection/approval and audit; offline synthetic fallback |
+
+### Integration contract for Days 7–12
+Use existing Day 06 intent router and Day 05 knowledge retrieval rather than rewriting historical notebooks. Shared state: request ID, demo profile, intent, evidence, draft, approval status, audit events and error. Owner approval must bind to the exact draft version; edits invalidate approval. No real purchases, medicine sales, clinical advice or customer data. Demo profiles are not real authentication. External integrations remain opt-in and sandboxed; no automatic email sending. Keep daily source, notebook, README, tests and versioned results; extract reusable modules only after regression checks. Day 06 tools failure is a separate open issue, not a blocker for implementing Day 07 with synthetic data. Commercial pilot is outside the 12-day course.
