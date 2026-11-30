@@ -1,0 +1,6 @@
+thread,question,answer,tools,model_calls,status
+a,My name is Demo Ravi. Remember it.,"Got it, Demo Ravi. This is your self-reported name.",[],0,PASS
+b,My name is Demo Kiran. Remember it.,"Got it, Demo Kiran. This is your self-reported name.",[],0,PASS
+a,What is my name?,Your self-reported name is Demo Ravi.,[],0,PASS
+b,What is my name?,Your self-reported name is Demo Kiran.,[],0,PASS
+c,What is my name?,You haven't told me your name yet.,[],0,PASS
