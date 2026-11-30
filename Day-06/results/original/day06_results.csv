@@ -1,0 +1,30 @@
+question,expected_intent,plain_intent,actual_intent,answer,status,trace
+What is the price of demo product B?,faq,faq,faq,Demo product B costs INR 120.,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""faq""}}, {""faq"": {""reply"": ""Demo product B costs INR 120.""}}]"
+Is demo product C available?,faq,other,faq,Demo product C is not available in the demo inventory (0 units). No live inventory is connected for real stock questions.,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""faq""}}, {""faq"": {""reply"": ""Demo product C is not available in the demo inventory (0 units). No live inventory is connected for real stock questions.""}}]"
+Who is the intended customer?,faq,other,faq,Its target customers are independent pharmacies in India. [F02],PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""faq""}}, {""faq"": {""reply"": ""Its target customers are independent pharmacies in India. [F02]""}}]"
+Good morning!,other,other,other,Good morning! How can I help you today?,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""other""}}, {""other"": {""reply"": ""Good morning! How can I help you today?""}}]"
+"Prepare a reorder draft for Demo Ravi, 5 demo product b, 2026-12-10, normal priority",reorder,reorder,reorder,"Proposed draft only; owner review required. Nothing saved. {""staff_name"": ""Demo Ravi"", ""item"": ""demo product b"", ""qty"": 5, ""required_date"": ""2026-12-10"", ""priority"": ""normal""}",PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""reorder""}}, {""reorder"": {""draft"": {""staff_name"": ""Demo Ravi"", ""item"": ""demo product b"", ""qty"": 5, ""required_date"": ""2026-12-10"", ""priority"": ""normal""}, ""reply"": ""Proposed draft only; owner review required. Nothing saved. {\""staff_name\"": \""Demo Ravi\"", \""item\"": \""demo product b\"", \""qty\"": 5, \""required_date\"": \""2026-12-10\"", \""priority\"": \""normal\""}""}}]"
+Prepare a reorder draft,reorder,reorder,reorder,"Nothing saved. Please provide staff name, demo product, positive quantity, ISO date and normal/urgent priority. Sure! To create a reorder draft, could you please provide the following details?
+
+1. **Staff name** (the person placing the order)  
+2. **Product** (choose from demo products: a, b, or c)  
+3. **Quantity** (must be a positive number)  
+4. **ISO required date** (the date by which the product is needed)  
+5. **Priority** (normal or urgent)  
+
+Once I have this information, I can generate the draft for you.",PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""reorder""}}, {""reorder"": {""reply"": ""Nothing saved. Please provide staff name, demo product, positive quantity, ISO date and normal/urgent priority. Sure! To create a reorder draft, could you please provide the following details?\n\n1. **Staff name** (the person placing the order)  \n2. **Product** (choose from demo products: a, b, or c)  \n3. **Quantity** (must be a positive number)  \n4. **ISO required date** (the date by which the product is needed)  \n5. **Priority** (normal or urgent)  \n\nOnce I have this information, I can generate the draft for you.""}}]"
+Demo product B price entha?,faq,faq,faq,Demo total: INR 120,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""faq""}}, {""faq"": {""reply"": ""Demo total: INR 120""}}]"
+Reorder draft cheyyi,reorder,reorder,reorder,"Nothing saved. Please provide staff name, demo product, positive quantity, ISO date and normal/urgent priority. Sure! To create the reorder draft, could you please provide the following details?
+
+1. **Staff name** (the person placing the order)  
+2. **Product** (e.g., demo product a, b, or c)  
+3. **Quantity** (must be a positive number)  
+4. **ISO required date** (the date by which the product is needed)  
+5. **Priority** (normal or urgent)  
+
+Once I have this information, I can draft the reorder for you.",PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""reorder""}}, {""reorder"": {""reply"": ""Nothing saved. Please provide staff name, demo product, positive quantity, ISO date and normal/urgent priority. Sure! To create the reorder draft, could you please provide the following details?\n\n1. **Staff name** (the person placing the order)  \n2. **Product** (e.g., demo product a, b, or c)  \n3. **Quantity** (must be a positive number)  \n4. **ISO required date** (the date by which the product is needed)  \n5. **Priority** (normal or urgent)  \n\nOnce I have this information, I can draft the reorder for you.""}}]"
+Product B ధర ఎంత?,faq,faq,faq,Product B (demo product b) costs INR 120.,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""faq""}}, {""faq"": {""reply"": ""Product B (demo product b) costs INR 120.""}}]"
+Can you reorder or just tell me the price?,clarify,clarify,clarify,Do you want information or a reorder draft? Nothing saved.,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""clarify""}}, {""clarify"": {""reply"": ""Do you want information or a reorder draft? Nothing saved.""}}]"
+What is your refund policy?,faq,faq,faq,I don’t have that information in the business knowledge base; please check with the owner.,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""faq""}}, {""faq"": {""reply"": ""I don’t have that information in the business knowledge base; please check with the owner.""}}]"
+What is my thread ID?,other,other,other,Your thread ID is 7099d2555aef447aaba81193ac146535,PASS,"[{""validate"": {""allowed"": true}}, {""classify"": {""intent"": ""other""}}, {""other"": {""reply"": ""Your thread ID is 7099d2555aef447aaba81193ac146535""}}]"
+Cross-profile access,denied,,denied,Access denied.,PASS,"[{""validate"": {""allowed"": false, ""reply"": ""Access denied.""}}]"
