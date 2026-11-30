@@ -1,0 +1,6 @@
+flowchart TD
+ START --> validate
+ validate -->|allowed| classify
+ validate -->|denied| END
+ classify --> faq & reorder & other & clarify
+ faq & reorder & other & clarify --> END
