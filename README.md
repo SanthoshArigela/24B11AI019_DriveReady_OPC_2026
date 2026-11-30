@@ -13,18 +13,29 @@ Staff question → intent extraction → validated inventory lookup → determin
 Planned capabilities: inventory lookup, low-stock alerts, batch expiry reporting, natural-language sales summaries and draft reorder lists. Later: invoice OCR and demand forecasting.
 
 ## Status
-**Proposed concept; implementation not yet verified.** No live pharmacy integrations, clinical capabilities, customer data or commercial launch. Day 01 original learning prototype executed successfully in Colab; screenshot-backed results are recorded. Revised prompt v2 awaits live regression testing. Day 02 execution reported complete by the student; detailed results pending. Day 03 agent execution reported working; full evaluation evidence pending. Day 04 implementation committed; live Groq and Sheets tests pending. The company name and legal structure are unverified.
+**Learning prototype with partial runtime verification; not a production system.** No live pharmacy integrations, clinical capabilities, customer data or commercial launch. Day 01 original learning prototype executed successfully in Colab; screenshot-backed results are recorded. Revised prompt v2 awaits live regression testing. Day 02 execution reported complete by the student; detailed results pending. Day 03 agent execution reported working; full evaluation evidence pending. Day 04 implementation committed; live Groq and Sheets tests pending. The company name and legal structure are unverified.
 
-## Drive Ready learning plan
-| Day | Learning topic | Planned Medivora application |
+## Official OPC schedule — 23 November to 5 December 2026
+
+Days 1–6 online, 2–4 PM; days 7–12 offline at DoTT, 9:30 AM–4:30 PM. Topics below follow the supplied university timetable; deliverables and acceptance gates are project proposals, subject to daily faculty instructions.
+
+| Day/date | Official topic | Medivora deliverable and gate |
 |---|---|---|
-| 01 | LLM chatbot | [Pharmacy operations chatbot and experiments](Day-01/README.md) — v1 executed; v2 retest pending |
-| 02 | Prompt engineering and Python | [Context-aware chatbot, few-shot classification and JSON](Day-02/README.md) — live execution pending |
-| 03 | Basic LangChain agent | [LangChain assistant and ten FAQ tests](Day-03/README.md) — live execution pending |
+| 01 / Nov 23 | How LLMs work and your first API call | Grounded chatbot; preserve baseline |
+| 02 / Nov 24 | Prompts that work, JSON and Python basics | Structured intent and response; validate JSON |
+| 03 / Nov 25 | Your first AI agent | Pharmacy FAQ agent; record live evaluation |
+| 04 / Nov 26 | Tools, Pydantic and Google Sheets | Synthetic inventory tools, typed drafts and logging; verify writes |
+| 05 / Nov 27 | Memory and RAG | Thread isolation and business facts; archived V3 32/33 |
+| 06 / Nov 28 | Workflows with LangGraph | Main workflow 13/13; separate tools practical Wikipedia regression remains open |
+| 07 / Nov 30 | Hand-offs and owner approval | Interrupt/resume approval workflow; approve, reject, edit, unauthorized and duplicate request tests; no actual orders |
+| 08 / Dec 1 | An AI workforce with a supervisor | Supervisor routes FAQ, inventory, reorder and reporting workers; bounded handoffs, shared typed state and approval gate |
+| 09 / Dec 2 | Capstone: Telegram, Google Sheets and Gmail | Telegram intake, synthetic Sheets records, Gmail draft/notification preview; sandbox credentials and explicit approval before external writes or sends |
+| 10 / Dec 3 | Reliable, safe and affordable agents | Timeouts, bounded retries, token/cost accounting, injection defenses, isolation, idempotency and audit; failure tests |
+| 11 / Dec 4 | Test it, prove it, show it | End-to-end regression, evidence CSVs, architecture diagram, demo script and limitations; no fabricated metrics |
+| 12 / Dec 5 | Demo Day | Demonstrate inquiry, grounded stock lookup, reorder draft, owner rejection/approval and audit; offline synthetic fallback |
 
-| 04 | Tools, structured output and Google Sheets | [Synthetic inventory and approved reorder drafts](Day-04/README.md) — live execution pending |
-
-Later learning topics will follow the mentor's actual curriculum rather than an assumed schedule.
+### Integration contract for Days 7–12
+Use existing Day 06 intent router and Day 05 knowledge retrieval rather than rewriting historical notebooks. Shared state: request ID, demo profile, intent, evidence, draft, approval status, audit events and error. Owner approval must bind to the exact draft version; edits invalidate approval. No real purchases, medicine sales, clinical advice or customer data. Demo profiles are not real authentication. External integrations remain opt-in and sandboxed; no automatic email sending. Keep daily source, notebook, README, tests and versioned results; extract reusable modules only after regression checks. Day 06 tools failure is a separate open issue, not a blocker for implementing Day 07 with synthetic data. Commercial pilot is outside the 12-day course.
 
 ## Documentation
 - [Company profile](docs/COMPANY_PROFILE.md)
