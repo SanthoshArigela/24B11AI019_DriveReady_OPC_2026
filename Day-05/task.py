@@ -6,11 +6,12 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langchain.agents import create_agent
 from langchain.tools import tool
 import day04_base as d4
+from session import Sessions
 
 UNKNOWN = "I don't have that information in the business knowledge base; please check with the owner."
 SYSTEM = d4.SYSTEM + """
 For business policy, capabilities, pricing plans, integration or other business facts, call search_faq.
-Answer only from retrieved evidence, never infer unsupported details. Cite fact IDs.
+For business facts answer only from retrieved evidence. For conversational questions use current-thread messages; self-reported names are not verified identity. Cite fact IDs.
 If evidence is insufficient say you don't have that information and ask the user to check with the owner. Do not promise future follow-up. Explicitly identify unknown products as unknown.
 Use price and stock tools for exact catalogue data, not FAQ values.
 Remember only the current thread. Never claim production store isolation.
@@ -52,6 +53,7 @@ def retrieve(collection, question, k=3, max_distance=0.65):
 class Medivora:
     def __init__(self,llm,collection,store=None):
         self.store = store if store is not None else d4.DraftStore()
+        self.sessions = Sessions()
         self.llm = llm
         self.collection = collection
         @tool
@@ -68,13 +70,17 @@ class Medivora:
                 return "Not saved: invalid or missing fields."
             return self.store.save(record)
         self.search_faq = search_faq
-        self.agent = create_agent(model=llm,tools=[d4.get_price,d4.is_available,search_faq,log_reorder],
+        self.agent = create_agent(model=llm,tools=[d4.get_price,d4.is_available,search_faq],
                                   system_prompt=SYSTEM,checkpointer=InMemorySaver(),middleware=[d4.paced_model])
 
-    def chat(self,thread_id,text,trace=False):
+    def chat(self,thread_id,text,trace=False,user_id='guest'):
         if not thread_id.strip():
             raise ValueError("Thread ID required")
         config={"configurable":{"thread_id":thread_id},"recursion_limit":20}
+        direct_session=self.sessions.reply(user_id,thread_id,text)
+        if direct_session is not None:
+            self.agent.update_state(config,{"messages":[{"role":"user","content":text},{"role":"assistant","content":direct_session}]})
+            return direct_session,[],0
         q=d4.normalize(text).rstrip("?.!")
         topic=faq_topic(q)
         direct=None
@@ -119,7 +125,7 @@ def evaluate(bot,path="tests.csv"):
                 answer,calls,rounds,status=type(e).__name__,[],0,"ERROR"
             rows.append({**row,"answer":answer,"tools":json.dumps(calls),"model_calls":rounds,"status":status})
             print(status,row["question"],answer)
-    d4.write_csv("day05_agent_results_v2.csv",rows)
+    d4.write_csv("day05_agent_results_v3.csv",rows)
     return rows
 
 def memory_tests(bot):
@@ -140,7 +146,7 @@ def memory_tests(bot):
             answer,calls,rounds,status=type(e).__name__,[],0,"ERROR"
         rows.append(dict(thread=thread,question=q,answer=answer,tools=json.dumps(calls),model_calls=rounds,status=status))
         print(status,thread,answer)
-    d4.write_csv("day05_memory_results_v2.csv",rows)
+    d4.write_csv("day05_memory_results_v3.csv",rows)
     return rows
 
 def signoff(rows):
@@ -150,6 +156,7 @@ def signoff(rows):
     return rate
 
 def interactive(bot):
+    user=input("Demo profile (ravi/kiran/guest): ").strip()
     thread=input("Thread ID: ").strip() or uuid.uuid4().hex
     while True:
         q=input("You (exit or /thread to switch): ").strip()
@@ -158,5 +165,5 @@ def interactive(bot):
             thread=input("Thread ID: ").strip() or uuid.uuid4().hex
             continue
         if not q: continue
-        try: print(bot.chat(thread,q,trace=True)[0])
+        try: print(bot.chat(thread,q,trace=False,user_id=user)[0])
         except Exception as e: print("Agent error:",type(e).__name__)
