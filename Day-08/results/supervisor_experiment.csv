@@ -1,0 +1,3 @@
+variant,supervisor_calls,repeated_worker_calls,termination
+Unsafe supervisor simulation,20,20,external_limit
+Medivora guarded supervisor,1,0,normal

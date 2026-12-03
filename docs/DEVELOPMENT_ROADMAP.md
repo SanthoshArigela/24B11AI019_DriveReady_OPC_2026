@@ -47,6 +47,34 @@ Faculty target met: agent 83.33%, memory 100%, PDF 100%, combined agent and memo
 ## Day 05 V3 and Day 06
 V3 demo session ownership, self-reported names, thread metadata, duplicate output and PDF filename handling committed. Day 06 StateGraph workflow and educational ToolNode notebook committed. Historical results unchanged. Runtime verification pending; demo profiles are not authentication. See Day-06/README.md and OWNER_APPROVAL.md.
 
+
+### Day 08 — An AI Workforce with a Supervisor
+
+Status: Completed (implementation and local testing)
+
+- [x] Specialized Marketing Agent
+- [x] Specialized Sales and Support Agent
+- [x] Specialized Operations Agent
+- [x] Central Supervisor Agent
+- [x] Shared state contract
+- [x] Structured routing
+- [x] Human-in-the-loop approval
+- [x] Workflow interruption and resumption
+- [x] RAG integration
+- [x] Duplicate transaction prevention
+- [x] Supervisor loop prevention
+- [x] Interactive application
+- [x] Automated safety tests
+- [x] Live workforce evaluation
+- [x] Supervisor experiment
+- [x] Technical documentation
+
+Verified automated test result: 28/28 passed (100%).
+
+Next milestone: Day 09 — Capstone integration
+with Telegram, Google Sheets and Gmail.
+
+
 ## Final evaluation archive (2026-11-30)
 Day 05 V3: agent 23/24, memory 5/5, PDF 4/4, total 32/33 (96.97%). Remaining failed case: Can it suggest a reorder list? Preserve rubric result. Day 06 main: 13/13 recorded passes; plain router 10/12 intent cases. Original tools practical: 3/3 automated passes, but citation grounding not verified; raw evidence absent. All five submitted CSV texts archived under Day-05/results/v3 and Day-06/results/original; original line endings may differ. Historical baselines untouched. Tools V2 uses custom arXiv Client, one tool round, extractive source output, raw evidence CSV, and offline assertions. Live V2 execution and dependency resolution pending; do not claim V2 score. Demo profiles are not authentication. Day 07 approval design remains prepared.
 

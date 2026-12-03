@@ -79,5 +79,52 @@ Faculty target met: agent 83.33%, memory 100%, PDF 100%, combined agent and memo
 ## Day 05 V3 and Day 06
 V3 demo session ownership, self-reported names, thread metadata, duplicate output and PDF filename handling committed. Day 06 StateGraph workflow and educational ToolNode notebook committed. Historical results unchanged. Runtime verification pending; demo profiles are not authentication. See Day-06/README.md and OWNER_APPROVAL.md.
 
+
+## Day 08 — An AI Workforce with a Supervisor
+
+Implemented a coordinated multi-agent workforce for
+Medivora AI using LangChain and LangGraph.
+
+### Key Achievements
+
+- Central Supervisor Agent with structured routing.
+- Specialized Marketing, Sales and Operations agents.
+- Shared state communication and conditional hand-offs.
+- ChromaDB-based RAG with 20 unique business facts.
+- Human-in-the-loop owner approval.
+- Workflow interruption and resumption.
+- Reorder validation and duplicate prevention.
+- Supervisor loop-prevention safeguards.
+- Automated testing and live workforce evaluation.
+- Execution tracing and experimental documentation.
+
+### Verified Automated Test Results
+
+| Metric | Result |
+|---|---:|
+| Total automated tests | 28 |
+| Passed | 28 |
+| Failed | 0 |
+| Pass rate | 100% |
+| Execution time | 4.70 seconds |
+
+Additional live evaluation results and experimental
+evidence are documented inside the Day-08 directory.
+
+### Documentation
+
+- [Day 08 Implementation](Day-08/)
+- [Project README](Day-08/README.md)
+- [Agent Role Cards](Day-08/ROLE_CARDS.md)
+- [Shared State Contract](Day-08/STATE_CONTRACT.md)
+- [Workflow Architecture](Day-08/WORKFLOW.md)
+- [Experiment Results](Day-08/EXPERIMENT_RESULTS.md)
+
+### Next Milestone
+
+Day 09 — Capstone integration with Telegram,
+Google Sheets and Gmail.
+
+
 ## Final evaluation archive (2026-11-30)
 Day 05 V3: agent 23/24, memory 5/5, PDF 4/4, total 32/33 (96.97%). Remaining failed case: Can it suggest a reorder list? Preserve rubric result. Day 06 main: 13/13 recorded passes; plain router 10/12 intent cases. Original tools practical: 3/3 automated passes, but citation grounding not verified; raw evidence absent. All five submitted CSV texts archived under Day-05/results/v3 and Day-06/results/original; original line endings may differ. Historical baselines untouched. Tools V2 uses custom arXiv Client, one tool round, extractive source output, raw evidence CSV, and offline assertions. Live V2 execution and dependency resolution pending; do not claim V2 score. Demo profiles are not authentication. Day 07 approval design remains prepared.

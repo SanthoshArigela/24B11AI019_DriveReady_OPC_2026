@@ -1,0 +1,21 @@
+
+Medivora AI is a synthetic pharmacy operations copilot designed to assist pharmacy staff and owners.
+Medivora AI supports product enquiries, inventory enquiries, reorder preparation and operational assistance.
+Medivora AI does not provide medical diagnoses, prescriptions or clinical recommendations.
+The demonstration pharmacy operates from 9 AM to 9 PM every day.
+The synthetic price of one bandage is INR 50.
+The synthetic price of one face mask is INR 10.
+The synthetic price of one thermometer is INR 250.
+The synthetic price of one pair of gloves is INR 20.
+The synthetic price of one cotton roll is INR 40.
+The synthetic price of one sanitizer bottle is INR 100.
+Staff members can prepare reorder requests for supported inventory products.
+Every reorder request requires explicit owner approval before it can be recorded.
+The minimum reorder quantity is one unit and the maximum is 1000 units per request.
+The total reorder cost is calculated by multiplying the quantity by the unit price.
+Rejected reorder requests are not saved in the reorder transaction file.
+Every reorder request has a unique request ID to support duplicate-record prevention.
+The Operations Agent records approved demonstration reorders and generates demo invoices.
+The Marketing Agent prepares promotional drafts and store announcements for owner review.
+The Supervisor Agent coordinates Marketing, Sales and Support, and Operations agents.
+All inventory, prices, transactions and business policies are synthetic and intended for educational demonstration only.

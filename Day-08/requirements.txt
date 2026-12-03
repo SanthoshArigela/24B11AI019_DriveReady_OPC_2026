@@ -1,0 +1,8 @@
+langchain>=1.0,<2
+langgraph>=1.0,<2
+langchain-groq
+chromadb
+pydantic>=2,<3
+python-dotenv
+typing-extensions
+pytest

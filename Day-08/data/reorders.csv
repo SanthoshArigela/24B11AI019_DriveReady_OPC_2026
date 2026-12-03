@@ -1,0 +1,4 @@
+request_id,staff_name,item,quantity,unit_price,total,status,timestamp
+3e9e4fd3-0445-490e-8e27-cc83b6d592e5,Ravi,bandages,20,50,1000,APPROVED,2026-12-03T04:26:07.530340+00:00
+636d38ac-c165-4983-9400-c647a1d51f6f,Kiran,thermometers,10,250,2500,APPROVED,2026-12-03T04:26:17.515767+00:00
+c58e3f8a-e9eb-450d-a29d-4c308363ccc6,Ravi,bandages,50,50,2500,APPROVED,2026-12-03T04:26:40.519233+00:00
