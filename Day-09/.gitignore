@@ -1,0 +1,30 @@
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+token.json
+service_account.json
+
+# Virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local databases and transaction records
+data/chroma/
+data/reorders.csv
+data/pending_approvals.json
+data/*.db
+data/*.sqlite3
+
+# Logs
+*.log
+
+gmail_credentials.json
+gmail_token.json

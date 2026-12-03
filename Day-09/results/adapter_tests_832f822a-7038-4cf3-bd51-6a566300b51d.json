@@ -1,0 +1,40 @@
+{
+  "request_id": "TEST-5427c34e-1ca6-4078-a39b-b050dd770a85",
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "results": [
+    {
+      "test": "Worksheet connectivity",
+      "passed": true
+    },
+    {
+      "test": "Unauthorized request blocked",
+      "passed": true
+    },
+    {
+      "test": "No unauthorized record created",
+      "passed": true
+    },
+    {
+      "test": "Approved reorder saved",
+      "passed": true
+    },
+    {
+      "test": "Gmail notification accepted",
+      "passed": true
+    },
+    {
+      "test": "Duplicate request skipped",
+      "passed": true
+    },
+    {
+      "test": "Exactly one reorder record",
+      "passed": true
+    },
+    {
+      "test": "Duplicate email suppressed",
+      "passed": true
+    }
+  ]
+}
